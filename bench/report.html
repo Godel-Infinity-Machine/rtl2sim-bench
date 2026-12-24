@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RTL2Sim-Bench · Ibex fetch FIFO</title>
+<style>
+:root{--ink:#102e37;--sea:#006c66;--line:#d7e1df;--muted:#526b70;--paper:#f3f6f3;--amber:#ab4616;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 'Segoe UI',Arial,sans-serif}
+main{max-width:1140px;padding:0 32px;margin:0 auto}header,footer,.row,.switches{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{height:72px;border-bottom:1px solid #bccdca}header strong{display:flex;align-items:center;gap:10px;font:700 18px var(--mono);letter-spacing:-.6px}svg{width:36px;height:26px}
+.tag,h2,footer{font:600 11px/1.6 var(--mono);text-transform:uppercase;letter-spacing:1.35px;color:var(--muted)}
+h1{font-size:clamp(29px,4.1vw,49px);line-height:1.09;letter-spacing:-1.7px;margin:32px 0 12px}
+p{margin:0 0 24px;color:var(--muted);max-width:845px;font-size:16px}
+article{background:white;border:1px solid var(--line);border-radius:12px;padding:20px 24px;margin:17px 0}
+h2{margin:0 0 2px;color:var(--sea)}h3{margin:0;font-size:21px;letter-spacing:-.45px}
+select,button{font:600 13px var(--mono);color:var(--ink);padding:9px 12px;border-radius:6px;border:1px solid #b7cac8;background:white;cursor:pointer;max-width:100%}
+button:hover,select:hover{background:#e9f5ee;border-color:#51948a}button:disabled{opacity:.45;cursor:default}
+.grid{margin-top:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:29px}
+.metric{color:var(--muted);font-size:14px}.value{font:600 28px/1.45 var(--mono);letter-spacing:-1.1px;color:var(--ink)}
+.bar{height:7px;background:#e6efeb;overflow:hidden;border-radius:2px;margin:4px 0 8px}.bar i{height:100%;display:block;background:var(--sea)}
+#note{padding:13px 0 0;margin-top:11px;border-top:1px solid var(--line);font-size:14px}
+.switches{gap:6px}.switches b{font:600 13px var(--mono);min-width:56px;text-align:center}
+#timeline{display:grid;grid-template-columns:repeat(32,1fr);gap:4px;margin:22px 0 15px}
+#timeline button{background:#d5e8e2;min-width:0;padding:0;height:26px;border-radius:3px;border:none;font-size:11px;color:#204f4a}
+#timeline .bad{background:#ffd5b8;color:#8d3507}#timeline .now{box-shadow:0 0 0 2px #0b3d41}
+.signals{background:#102f39;color:white;overflow:auto;border-radius:8px;padding:5px 16px}table{border-collapse:collapse;width:100%;font:14px/1.5 var(--mono);white-space:nowrap}
+th,td{text-align:right;padding:9px 11px;border-bottom:1px solid #31515b}th{font-weight:400;color:#abd4c9;font-size:13px}td:first-child,th:first-child{text-align:left}tr:last-child td{border:0}
+td.diff{background:#7e3f25;color:#ffe3ca;font-weight:700}#explain{font-size:14px;color:var(--muted);margin:12px 0 0}
+footer{font-size:10px;letter-spacing:1px;margin:20px 0 30px}code{font:13px var(--mono)}.orange{color:#98421c}
+@media(max-width:720px){main{padding:0 14px}header{height:auto;padding:16px 0;gap:4px}header strong{font-size:16px}h1{margin-top:24px}article{padding:16px}.grid{gap:10px}.value{font-size:clamp(14px,4.1vw,21px)}.metric{font-size:12px}#timeline{grid-template-columns:repeat(16,1fr)}.switches{justify-content:flex-start}p{font-size:14px}h3{font-size:18px}.tag{font-size:10px}#note{font-size:13px}table{font-size:12px}.signals{padding:4px}th,td{padding:9px 8px}}
+@media(max-width:720px){.signals{padding:6px 3px}.signals tbody{display:grid;grid-template-columns:27% 36.5% 36.5%}.signals tr{display:flex;flex-direction:column}.signals td,.signals th{font-size:12px;padding:6px 3px;text-align:right;border-bottom:1px solid #31515b}.signals th{text-align:left}.signals td:first-child{font-weight:700}.signals tr:last-child td{border-bottom:1px solid #31515b}.signals tr td:last-child,.signals th:last-child{border:0}}
+@media(max-width:360px){.signals td,.signals th{font-size:10px}}
+</style></head><body><main>
+<header><strong><svg viewBox="0 0 40 28" aria-hidden="true"><path d="M1 21H9V6H20V21H30V6H39" fill="none" stroke="#007469" stroke-width="4"/><circle cx="30" cy="21" r="4" fill="#d7682d"/></svg>RTL2Sim-Bench</strong><span class="tag">RISC-V &nbsp; / &nbsp; Ibex fetch FIFO &nbsp; / &nbsp; v0.1</span></header>
+<h1>When fetch counts hide a fault</h1>
+<p>One simulator matches the transfer count on all 72 held-out traces. It still mislabels the faulting halfword on 31 traces. Compare the eight controlled variants and the independent reference below.</p>
+<article>
+<div class="row"><div><h2>01 &nbsp; Held-out evaluation</h2><h3>9,216 cycles across six workloads</h3></div>
+<select aria-label="Simulator variant" id="candidate"></select></div>
+<div class="grid" id="metrics"></div><div id="note" aria-live="polite"></div>
+</article>
+<article><div class="row"><div><h2>02 &nbsp; Public trace inspector</h2><h3>Compare six output signals</h3></div>
+<div class="switches"><select aria-label="Public trace" id="trace"></select><button id="prev" aria-label="Previous cycle">←</button><b id="cursor"></b><button id="next" aria-label="Next cycle">→</button><button id="miss">Next mismatch</button></div></div>
+<div id="timeline" aria-label="Choose a cycle"></div><div class="signals"><table id="pins"></table></div><p id="explain"></p>
+</article>
+<footer><span>Reference &nbsp; Icarus Verilog 12 + Verilator 5.032</span><span>Controlled code changes · No LLM scores</span></footer></main>
+<script>
+const data=__DATA__;
+const el=id=>document.getElementById(id), rows=data.candidates, traces=data.public;
+const hex=x=>'0x'+x.toString(16).toUpperCase().padStart(8,'0');
+let ti=0, t=0, entry;
+const names=['PC','Busy','Valid','Instruction','Error','Plus2'];
+const labels={'starter':'Starter model', 'oracle':'Independent oracle','bypass+pop':'Bypass + pop (count winner)','bypass+pop+fault':'All three fixes (cycle winner)'};
+function option(target,val,title){el(target).add(new Option(title,val))}
+rows.forEach((r,i)=>option('candidate',i,labels[r.candidate]||r.candidate.split('+').map(v=>v[0].toUpperCase()+v.slice(1)).join(' + ')));
+traces.forEach((r,i)=>option('trace',i,r.name));
+function compare(a,b){return a.some((x,j)=>x!==b[j])}
+function mismatch(i,j){return compare(traces[i].outputs[j],entry.predictions[i][j])}
+function showTrace(){
+ el('trace').value=ti;
+ const trace=traces[ti], y=trace.outputs[t], z=entry.predictions[ti][t];
+ el('cursor').textContent='t = '+t;
+ el('timeline').replaceChildren();
+ trace.outputs.forEach((_,j)=>{const b=document.createElement('button');
+ b.textContent=j;b.title='Cycle '+j+(mismatch(ti,j)?', mismatch':', match');
+ b.className=(mismatch(ti,j)?'bad ':'')+(j===t?'now':'');
+ b.onclick=()=>{t=j;showTrace()};el('timeline').append(b)});
+ function line(label,a){return '<tr><td>'+label+'</td>'+a.map((v,i)=>'<td class="'+(y[i]!==z[i]?'diff':'')+'">'+([0,3].includes(i)?hex(v):v)+'</td>').join('')+'</tr>'}
+ el('pins').innerHTML='<tr><th>Source</th>'+names.map(n=>'<th>'+n+'</th>').join('')+'</tr>'+line('Ibex RTL',y)+line('Model',z);
+ const diff=names.filter((n,i)=>y[i]!==z[i]);
+ const inputs=trace.inputs[t];
+ let text=diff.length?'Mismatch in '+diff.join(', ')+'. ':'All six fields match. ';
+ if (y[5]===1) text+='The instruction crosses a word boundary. Only the second word faulted, so Plus2 must be 1. ';
+ else if(inputs[0])text+='A redirect takes effect on the next cycle. ';
+ else if(y[2]&&!inputs[5])text+='The consumer is stalled. ';
+ else if(!y[2]&&(y[0]&2)&&inputs[2])text+='The fetch needs the next word. ';
+ el('explain').textContent=text+'Input word '+hex(inputs[3])+' · valid '+inputs[2]+' · fault '+inputs[4]+' · ready '+inputs[5]+' · clear '+inputs[0]+'.';
+ el('prev').disabled=t===0;el('next').disabled=t===31;
+}
+function choose(){
+ entry=rows[Number(el('candidate').value)];const h=entry.heldout;
+ el('metrics').innerHTML=[['Count matches',h.count_matched_traces,h.traces],['Cycle accuracy',h.correct_cycles,h.cycles],['Exact traces',h.exact_traces,h.traces]].map(([label,x,n],i)=>'<div class="metric">'+label+'<div class="value">'+(i===1?(100*x/n).toFixed(2)+'%':x+' / '+n)+'</div><div class="bar"><i style="width:'+100*x/n+'%;background:'+(x===n?'#007467':'#ce632e')+'"></i></div></div>').join('');
+ el('note').textContent='Reward '+h.reward+'  ·  '+(h.cycles-h.correct_cycles).toLocaleString('en-US')+' mismatching cycles  ·  '+h.errors.plus2+' Plus2 errors. '+(h.reward?'Every scored output matches the RTL.':'One wrong field on one cycle is enough to fail.');
+ el('miss').disabled=!entry.public.first_mismatch;showTrace();
+}
+el('trace').onchange=e=>{ti=Number(e.target.value);t=0;showTrace()};
+el('candidate').onchange=choose;
+el('prev').onclick=()=>{t--;showTrace()};el('next').onclick=()=>{t++;showTrace()};
+el('miss').onclick=()=>{for(let i=1;i<=384;i++){const k=(ti*32+t+i)%384,a=Math.floor(k/32),b=k%32;if(mismatch(a,b)){ti=a;t=b;showTrace();return}}};
+el('candidate').value=rows.findIndex(r=>r.candidate==='bypass+pop');
+const example=rows[Number(el('candidate').value)].public.first_mismatch;
+ti=traces.findIndex(tr=>tr.name===example.trace); t=example.cycle; choose();
+</script></body></html>

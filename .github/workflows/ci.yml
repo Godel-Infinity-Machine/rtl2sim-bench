@@ -1,0 +1,29 @@
+name: RTL differential tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -v
+      - run: python -m bench.demo --check
+      - run: sudo apt-get update && sudo apt-get install -y iverilog verilator
+      - run: python -m bench.generate
+      - run: python -m bench.generate --engine iverilog --fresh 17
+      - run: python -m bench.demo --heldout build/heldout-17.jsonl
+  harbor:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install harbor==0.31.0
+      - run: python -c 'from harbor.models.task.task import Task; Task("tasks/ibex-fetch-fifo")'
+      - run: docker build -t ibex-bench tasks/ibex-fetch-fifo/environment
+      - run: bash tests/docker-smoke.sh

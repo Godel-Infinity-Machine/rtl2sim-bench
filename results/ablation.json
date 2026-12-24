@@ -1,0 +1,1017 @@
+{
+  "candidates": [
+    {
+      "candidate": "starter",
+      "heldout": {
+        "correct_cycles": 1153,
+        "count_matched_traces": 10,
+        "cycle_accuracy": 0.12510851,
+        "cycles": 9216,
+        "errors": {
+          "busy": 4597,
+          "error": 483,
+          "instruction": 7837,
+          "pc": 6390,
+          "plus2": 99,
+          "valid": 1690
+        },
+        "exact_traces": 0,
+        "profiles": {
+          "boundary": {
+            "correct": 280,
+            "cycles": 1536
+          },
+          "bypass": {
+            "correct": 115,
+            "cycles": 1536
+          },
+          "fault": {
+            "correct": 107,
+            "cycles": 1536
+          },
+          "mixed": {
+            "correct": 177,
+            "cycles": 1536
+          },
+          "pressure": {
+            "correct": 109,
+            "cycles": 1536
+          },
+          "redirect": {
+            "correct": 365,
+            "cycles": 1536
+          }
+        },
+        "reward": 0,
+        "traces": 72
+      },
+      "public": {
+        "correct_cycles": 50,
+        "count_matched_traces": 5,
+        "cycle_accuracy": 0.13020833,
+        "cycles": 384,
+        "errors": {
+          "busy": 178,
+          "error": 17,
+          "instruction": 322,
+          "pc": 241,
+          "plus2": 2,
+          "valid": 87
+        },
+        "exact_traces": 0,
+        "first_mismatch": {
+          "cycle": 0,
+          "expected": [
+            0,
+            0,
+            1,
+            34217,
+            0,
+            0
+          ],
+          "pins": [
+            1,
+            1228999968,
+            1,
+            2625340841,
+            0,
+            1
+          ],
+          "predicted": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "trace": "bypass-12400"
+        },
+        "profiles": {
+          "boundary": {
+            "correct": 7,
+            "cycles": 64
+          },
+          "bypass": {
+            "correct": 10,
+            "cycles": 64
+          },
+          "fault": {
+            "correct": 8,
+            "cycles": 64
+          },
+          "mixed": {
+            "correct": 3,
+            "cycles": 64
+          },
+          "pressure": {
+            "correct": 3,
+            "cycles": 64
+          },
+          "redirect": {
+            "correct": 19,
+            "cycles": 64
+          }
+        },
+        "reward": 0,
+        "traces": 12
+      },
+      "sha256": "2a1f89d953462f60acdbb0fd66131070232cddd77aeb4beaeadf4f316610c6d6"
+    },
+    {
+      "candidate": "bypass",
+      "heldout": {
+        "correct_cycles": 2866,
+        "count_matched_traces": 23,
+        "cycle_accuracy": 0.3109809,
+        "cycles": 9216,
+        "errors": {
+          "busy": 3664,
+          "error": 330,
+          "instruction": 5710,
+          "pc": 5081,
+          "plus2": 99,
+          "valid": 526
+        },
+        "exact_traces": 0,
+        "profiles": {
+          "boundary": {
+            "correct": 593,
+            "cycles": 1536
+          },
+          "bypass": {
+            "correct": 408,
+            "cycles": 1536
+          },
+          "fault": {
+            "correct": 296,
+            "cycles": 1536
+          },
+          "mixed": {
+            "correct": 447,
+            "cycles": 1536
+          },
+          "pressure": {
+            "correct": 159,
+            "cycles": 1536
+          },
+          "redirect": {
+            "correct": 963,
+            "cycles": 1536
+          }
+        },
+        "reward": 0,
+        "traces": 72
+      },
+      "public": {
+        "correct_cycles": 177,
+        "count_matched_traces": 7,
+        "cycle_accuracy": 0.4609375,
+        "cycles": 384,
+        "errors": {
+          "busy": 107,
+          "error": 4,
+          "instruction": 193,
+          "pc": 126,
+          "plus2": 2,
+          "valid": 13
+        },
+        "exact_traces": 0,
+        "first_mismatch": {
+          "cycle": 25,
+          "expected": [
+            745332196,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pins": [
+            0,
+            0,
+            0,
+            2817496831,
+            0,
+            1
+          ],
+          "predicted": [
+            745332196,
+            0,
+            1,
+            2752906027,
+            0,
+            0
+          ],
+          "trace": "bypass-12400"
+        },
+        "profiles": {
+          "boundary": {
+            "correct": 23,
+            "cycles": 64
+          },
+          "bypass": {
+            "correct": 52,
+            "cycles": 64
+          },
+          "fault": {
+            "correct": 22,
+            "cycles": 64
+          },
+          "mixed": {
+            "correct": 19,
+            "cycles": 64
+          },
+          "pressure": {
+            "correct": 7,
+            "cycles": 64
+          },
+          "redirect": {
+            "correct": 54,
+            "cycles": 64
+          }
+        },
+        "reward": 0,
+        "traces": 12
+      },
+      "sha256": "a339c90aa75418ae9da78e747889e12fd5ba01a71e5fe18a47629420908316d8"
+    },
+    {
+      "candidate": "pop",
+      "heldout": {
+        "correct_cycles": 3286,
+        "count_matched_traces": 11,
+        "cycle_accuracy": 0.35655382,
+        "cycles": 9216,
+        "errors": {
+          "busy": 2596,
+          "error": 454,
+          "instruction": 5698,
+          "pc": 4699,
+          "plus2": 99,
+          "valid": 1786
+        },
+        "exact_traces": 0,
+        "profiles": {
+          "boundary": {
+            "correct": 452,
+            "cycles": 1536
+          },
+          "bypass": {
+            "correct": 276,
+            "cycles": 1536
+          },
+          "fault": {
+            "correct": 430,
+            "cycles": 1536
+          },
+          "mixed": {
+            "correct": 453,
+            "cycles": 1536
+          },
+          "pressure": {
+            "correct": 1202,
+            "cycles": 1536
+          },
+          "redirect": {
+            "correct": 473,
+            "cycles": 1536
+          }
+        },
+        "reward": 0,
+        "traces": 72
+      },
+      "public": {
+        "correct_cycles": 88,
+        "count_matched_traces": 1,
+        "cycle_accuracy": 0.22916667,
+        "cycles": 384,
+        "errors": {
+          "busy": 127,
+          "error": 18,
+          "instruction": 286,
+          "pc": 232,
+          "plus2": 2,
+          "valid": 91
+        },
+        "exact_traces": 0,
+        "first_mismatch": {
+          "cycle": 0,
+          "expected": [
+            0,
+            0,
+            1,
+            34217,
+            0,
+            0
+          ],
+          "pins": [
+            1,
+            1228999968,
+            1,
+            2625340841,
+            0,
+            1
+          ],
+          "predicted": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "trace": "bypass-12400"
+        },
+        "profiles": {
+          "boundary": {
+            "correct": 10,
+            "cycles": 64
+          },
+          "bypass": {
+            "correct": 12,
+            "cycles": 64
+          },
+          "fault": {
+            "correct": 8,
+            "cycles": 64
+          },
+          "mixed": {
+            "correct": 8,
+            "cycles": 64
+          },
+          "pressure": {
+            "correct": 30,
+            "cycles": 64
+          },
+          "redirect": {
+            "correct": 20,
+            "cycles": 64
+          }
+        },
+        "reward": 0,
+        "traces": 12
+      },
+      "sha256": "0640dcfe39129a3d07550d8d372ec054ef6aa23ff48b3804fb92421f1cdbfaa3"
+    },
+    {
+      "candidate": "fault",
+      "heldout": {
+        "correct_cycles": 1167,
+        "count_matched_traces": 10,
+        "cycle_accuracy": 0.1266276,
+        "cycles": 9216,
+        "errors": {
+          "busy": 4597,
+          "error": 483,
+          "instruction": 7837,
+          "pc": 6390,
+          "plus2": 121,
+          "valid": 1690
+        },
+        "exact_traces": 0,
+        "profiles": {
+          "boundary": {
+            "correct": 283,
+            "cycles": 1536
+          },
+          "bypass": {
+            "correct": 115,
+            "cycles": 1536
+          },
+          "fault": {
+            "correct": 108,
+            "cycles": 1536
+          },
+          "mixed": {
+            "correct": 183,
+            "cycles": 1536
+          },
+          "pressure": {
+            "correct": 109,
+            "cycles": 1536
+          },
+          "redirect": {
+            "correct": 369,
+            "cycles": 1536
+          }
+        },
+        "reward": 0,
+        "traces": 72
+      },
+      "public": {
+        "correct_cycles": 50,
+        "count_matched_traces": 5,
+        "cycle_accuracy": 0.13020833,
+        "cycles": 384,
+        "errors": {
+          "busy": 178,
+          "error": 17,
+          "instruction": 322,
+          "pc": 241,
+          "plus2": 6,
+          "valid": 87
+        },
+        "exact_traces": 0,
+        "first_mismatch": {
+          "cycle": 0,
+          "expected": [
+            0,
+            0,
+            1,
+            34217,
+            0,
+            0
+          ],
+          "pins": [
+            1,
+            1228999968,
+            1,
+            2625340841,
+            0,
+            1
+          ],
+          "predicted": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "trace": "bypass-12400"
+        },
+        "profiles": {
+          "boundary": {
+            "correct": 7,
+            "cycles": 64
+          },
+          "bypass": {
+            "correct": 10,
+            "cycles": 64
+          },
+          "fault": {
+            "correct": 8,
+            "cycles": 64
+          },
+          "mixed": {
+            "correct": 3,
+            "cycles": 64
+          },
+          "pressure": {
+            "correct": 3,
+            "cycles": 64
+          },
+          "redirect": {
+            "correct": 19,
+            "cycles": 64
+          }
+        },
+        "reward": 0,
+        "traces": 12
+      },
+      "sha256": "cf49a4a4d24276445756d0d2f25bb6c5a169df960bc9c6b63758a95e24466224"
+    },
+    {
+      "candidate": "bypass+pop",
+      "heldout": {
+        "correct_cycles": 9117,
+        "count_matched_traces": 72,
+        "cycle_accuracy": 0.98925781,
+        "cycles": 9216,
+        "errors": {
+          "busy": 0,
+          "error": 0,
+          "instruction": 0,
+          "pc": 0,
+          "plus2": 99,
+          "valid": 0
+        },
+        "exact_traces": 41,
+        "profiles": {
+          "boundary": {
+            "correct": 1511,
+            "cycles": 1536
+          },
+          "bypass": {
+            "correct": 1536,
+            "cycles": 1536
+          },
+          "fault": {
+            "correct": 1491,
+            "cycles": 1536
+          },
+          "mixed": {
+            "correct": 1513,
+            "cycles": 1536
+          },
+          "pressure": {
+            "correct": 1534,
+            "cycles": 1536
+          },
+          "redirect": {
+            "correct": 1532,
+            "cycles": 1536
+          }
+        },
+        "reward": 0,
+        "traces": 72
+      },
+      "public": {
+        "correct_cycles": 382,
+        "count_matched_traces": 12,
+        "cycle_accuracy": 0.99479167,
+        "cycles": 384,
+        "errors": {
+          "busy": 0,
+          "error": 0,
+          "instruction": 0,
+          "pc": 0,
+          "plus2": 2,
+          "valid": 0
+        },
+        "exact_traces": 10,
+        "first_mismatch": {
+          "cycle": 2,
+          "expected": [
+            154658022,
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "pins": [
+            0,
+            0,
+            1,
+            2354381049,
+            1,
+            1
+          ],
+          "predicted": [
+            154658022,
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "trace": "mixed-12800"
+        },
+        "profiles": {
+          "boundary": {
+            "correct": 63,
+            "cycles": 64
+          },
+          "bypass": {
+            "correct": 64,
+            "cycles": 64
+          },
+          "fault": {
+            "correct": 64,
+            "cycles": 64
+          },
+          "mixed": {
+            "correct": 63,
+            "cycles": 64
+          },
+          "pressure": {
+            "correct": 64,
+            "cycles": 64
+          },
+          "redirect": {
+            "correct": 64,
+            "cycles": 64
+          }
+        },
+        "reward": 0,
+        "traces": 12
+      },
+      "sha256": "ed6b6156823dbe1979de898c93c60069f1412302a47a27d15218536b8815acae"
+    },
+    {
+      "candidate": "bypass+fault",
+      "heldout": {
+        "correct_cycles": 2908,
+        "count_matched_traces": 23,
+        "cycle_accuracy": 0.31553819,
+        "cycles": 9216,
+        "errors": {
+          "busy": 3664,
+          "error": 330,
+          "instruction": 5710,
+          "pc": 5081,
+          "plus2": 56,
+          "valid": 526
+        },
+        "exact_traces": 0,
+        "profiles": {
+          "boundary": {
+            "correct": 609,
+            "cycles": 1536
+          },
+          "bypass": {
+            "correct": 408,
+            "cycles": 1536
+          },
+          "fault": {
+            "correct": 305,
+            "cycles": 1536
+          },
+          "mixed": {
+            "correct": 460,
+            "cycles": 1536
+          },
+          "pressure": {
+            "correct": 159,
+            "cycles": 1536
+          },
+          "redirect": {
+            "correct": 967,
+            "cycles": 1536
+          }
+        },
+        "reward": 0,
+        "traces": 72
+      },
+      "public": {
+        "correct_cycles": 179,
+        "count_matched_traces": 7,
+        "cycle_accuracy": 0.46614583,
+        "cycles": 384,
+        "errors": {
+          "busy": 107,
+          "error": 4,
+          "instruction": 193,
+          "pc": 126,
+          "plus2": 0,
+          "valid": 13
+        },
+        "exact_traces": 0,
+        "first_mismatch": {
+          "cycle": 25,
+          "expected": [
+            745332196,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pins": [
+            0,
+            0,
+            0,
+            2817496831,
+            0,
+            1
+          ],
+          "predicted": [
+            745332196,
+            0,
+            1,
+            2752906027,
+            0,
+            0
+          ],
+          "trace": "bypass-12400"
+        },
+        "profiles": {
+          "boundary": {
+            "correct": 24,
+            "cycles": 64
+          },
+          "bypass": {
+            "correct": 52,
+            "cycles": 64
+          },
+          "fault": {
+            "correct": 22,
+            "cycles": 64
+          },
+          "mixed": {
+            "correct": 20,
+            "cycles": 64
+          },
+          "pressure": {
+            "correct": 7,
+            "cycles": 64
+          },
+          "redirect": {
+            "correct": 54,
+            "cycles": 64
+          }
+        },
+        "reward": 0,
+        "traces": 12
+      },
+      "sha256": "7283fa7789a5999f175d328256a6fd927f4be4bdb46f5c2097d5ab7e1474ac74"
+    },
+    {
+      "candidate": "pop+fault",
+      "heldout": {
+        "correct_cycles": 3315,
+        "count_matched_traces": 11,
+        "cycle_accuracy": 0.35970052,
+        "cycles": 9216,
+        "errors": {
+          "busy": 2596,
+          "error": 454,
+          "instruction": 5698,
+          "pc": 4699,
+          "plus2": 135,
+          "valid": 1786
+        },
+        "exact_traces": 0,
+        "profiles": {
+          "boundary": {
+            "correct": 455,
+            "cycles": 1536
+          },
+          "bypass": {
+            "correct": 276,
+            "cycles": 1536
+          },
+          "fault": {
+            "correct": 441,
+            "cycles": 1536
+          },
+          "mixed": {
+            "correct": 462,
+            "cycles": 1536
+          },
+          "pressure": {
+            "correct": 1204,
+            "cycles": 1536
+          },
+          "redirect": {
+            "correct": 477,
+            "cycles": 1536
+          }
+        },
+        "reward": 0,
+        "traces": 72
+      },
+      "public": {
+        "correct_cycles": 88,
+        "count_matched_traces": 1,
+        "cycle_accuracy": 0.22916667,
+        "cycles": 384,
+        "errors": {
+          "busy": 127,
+          "error": 18,
+          "instruction": 286,
+          "pc": 232,
+          "plus2": 6,
+          "valid": 91
+        },
+        "exact_traces": 0,
+        "first_mismatch": {
+          "cycle": 0,
+          "expected": [
+            0,
+            0,
+            1,
+            34217,
+            0,
+            0
+          ],
+          "pins": [
+            1,
+            1228999968,
+            1,
+            2625340841,
+            0,
+            1
+          ],
+          "predicted": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "trace": "bypass-12400"
+        },
+        "profiles": {
+          "boundary": {
+            "correct": 10,
+            "cycles": 64
+          },
+          "bypass": {
+            "correct": 12,
+            "cycles": 64
+          },
+          "fault": {
+            "correct": 8,
+            "cycles": 64
+          },
+          "mixed": {
+            "correct": 8,
+            "cycles": 64
+          },
+          "pressure": {
+            "correct": 30,
+            "cycles": 64
+          },
+          "redirect": {
+            "correct": 20,
+            "cycles": 64
+          }
+        },
+        "reward": 0,
+        "traces": 12
+      },
+      "sha256": "addbd656dafbaa0af39072d4cb671f30841235886f970631bfaffb2364372466"
+    },
+    {
+      "candidate": "bypass+pop+fault",
+      "heldout": {
+        "correct_cycles": 9216,
+        "count_matched_traces": 72,
+        "cycle_accuracy": 1.0,
+        "cycles": 9216,
+        "errors": {
+          "busy": 0,
+          "error": 0,
+          "instruction": 0,
+          "pc": 0,
+          "plus2": 0,
+          "valid": 0
+        },
+        "exact_traces": 72,
+        "profiles": {
+          "boundary": {
+            "correct": 1536,
+            "cycles": 1536
+          },
+          "bypass": {
+            "correct": 1536,
+            "cycles": 1536
+          },
+          "fault": {
+            "correct": 1536,
+            "cycles": 1536
+          },
+          "mixed": {
+            "correct": 1536,
+            "cycles": 1536
+          },
+          "pressure": {
+            "correct": 1536,
+            "cycles": 1536
+          },
+          "redirect": {
+            "correct": 1536,
+            "cycles": 1536
+          }
+        },
+        "reward": 1,
+        "traces": 72
+      },
+      "public": {
+        "correct_cycles": 384,
+        "count_matched_traces": 12,
+        "cycle_accuracy": 1.0,
+        "cycles": 384,
+        "errors": {
+          "busy": 0,
+          "error": 0,
+          "instruction": 0,
+          "pc": 0,
+          "plus2": 0,
+          "valid": 0
+        },
+        "exact_traces": 12,
+        "profiles": {
+          "boundary": {
+            "correct": 64,
+            "cycles": 64
+          },
+          "bypass": {
+            "correct": 64,
+            "cycles": 64
+          },
+          "fault": {
+            "correct": 64,
+            "cycles": 64
+          },
+          "mixed": {
+            "correct": 64,
+            "cycles": 64
+          },
+          "pressure": {
+            "correct": 64,
+            "cycles": 64
+          },
+          "redirect": {
+            "correct": 64,
+            "cycles": 64
+          }
+        },
+        "reward": 1,
+        "traces": 12
+      },
+      "sha256": "7243b8ef78d496c9fe6e08b56e4f904a298c21cd5d2f26503faab188dde742b2"
+    },
+    {
+      "candidate": "oracle",
+      "heldout": {
+        "correct_cycles": 9216,
+        "count_matched_traces": 72,
+        "cycle_accuracy": 1.0,
+        "cycles": 9216,
+        "errors": {
+          "busy": 0,
+          "error": 0,
+          "instruction": 0,
+          "pc": 0,
+          "plus2": 0,
+          "valid": 0
+        },
+        "exact_traces": 72,
+        "profiles": {
+          "boundary": {
+            "correct": 1536,
+            "cycles": 1536
+          },
+          "bypass": {
+            "correct": 1536,
+            "cycles": 1536
+          },
+          "fault": {
+            "correct": 1536,
+            "cycles": 1536
+          },
+          "mixed": {
+            "correct": 1536,
+            "cycles": 1536
+          },
+          "pressure": {
+            "correct": 1536,
+            "cycles": 1536
+          },
+          "redirect": {
+            "correct": 1536,
+            "cycles": 1536
+          }
+        },
+        "reward": 1,
+        "traces": 72
+      },
+      "public": {
+        "correct_cycles": 384,
+        "count_matched_traces": 12,
+        "cycle_accuracy": 1.0,
+        "cycles": 384,
+        "errors": {
+          "busy": 0,
+          "error": 0,
+          "instruction": 0,
+          "pc": 0,
+          "plus2": 0,
+          "valid": 0
+        },
+        "exact_traces": 12,
+        "profiles": {
+          "boundary": {
+            "correct": 64,
+            "cycles": 64
+          },
+          "bypass": {
+            "correct": 64,
+            "cycles": 64
+          },
+          "fault": {
+            "correct": 64,
+            "cycles": 64
+          },
+          "mixed": {
+            "correct": 64,
+            "cycles": 64
+          },
+          "pressure": {
+            "correct": 64,
+            "cycles": 64
+          },
+          "redirect": {
+            "correct": 64,
+            "cycles": 64
+          }
+        },
+        "reward": 1,
+        "traces": 12
+      },
+      "sha256": "8b85a27e8cddd7ade44585cc5a909785ee7317acdf1fb7651d92d43995146af6"
+    }
+  ],
+  "heldout_sha256": "959cfed620bb8568c82c022bbcb4b38c02e9dd17d4ba152b43f4b7c84c46a113",
+  "public_sha256": "08ab8edac215c20e31f13f25431e6de925edbfdde3dc319ca0640557b3316cbe",
+  "rtl_sha256": "3e0b48b771055ea50356cdff418decae16e7d9586a7f953e6799112b238bb63c",
+  "selected": {
+    "correct_cycles": "bypass+pop+fault",
+    "count_matched_traces": "bypass+pop"
+  }
+}

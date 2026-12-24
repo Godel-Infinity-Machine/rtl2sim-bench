@@ -1,0 +1,18 @@
+RTL2Sim-Bench
+Copyright 2026 RTL2Sim-Bench contributors
+
+This distribution includes ibex_fetch_fifo.sv from lowRISC/ibex, licensed
+under the Apache License, Version 2.0. The original copyright headers,
+credits, license and notice are preserved in tasks/ibex-fetch-fifo/environment/ibex.
+
+The Ibex Project
+Copyright 2024 lowRISC contributors.
+
+This product includes hardware and/or software developed as part of the
+Ibex(R) (https://github.com/lowRISC/ibex) and OpenTitan(R) projects.
+
+Ibex was originally developed by the PULP team at ETH Zurich and University of
+Bologna under the name zero-riscy. The CHERIoT changes were originally added to
+Ibex as part of Microsoft's open source effort. Ibex verification, performance
+enhancement and security hardening have been supported by the OpenTitan project
+(https://www.opentitan.org).
