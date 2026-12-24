@@ -18,6 +18,10 @@ jobs:
       - run: python -m bench.demo --heldout build/heldout-17.jsonl
   harbor:
     runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      HARBOR_TELEMETRY: '0'
+      LITELLM_LOCAL_MODEL_COST_MAP: 'True'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -27,3 +31,22 @@ jobs:
       - run: python -c 'from harbor.models.task.task import Task; Task("tasks/ibex-fetch-fifo")'
       - run: docker build -t ibex-bench tasks/ibex-fetch-fifo/environment
       - run: bash tests/docker-smoke.sh
+      - name: Run Harbor oracle and no-op in separate Docker environments
+        run: |
+          harbor run -p tasks/ibex-fetch-fifo -e docker -a oracle --job-name oracle
+          harbor run -p tasks/ibex-fetch-fifo -e docker -a nop --job-name nop
+      - name: Verify the two rewards and the artifact handoff
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          for agent, expected, correct in [("oracle", 1, 9216), ("nop", 0, 1153)]:
+              trial, = (Path("jobs") / agent).glob("*/result.json")
+              result = json.loads(trial.read_text())
+              assert not result.get("exception_info"), result.get("exception_info")
+              assert result["verifier_environment_mode"] == "separate"
+              reward = result["verifier_result"]["rewards"]["reward"]
+              report = json.loads((trial.parent / "verifier/report.json").read_text())
+              assert reward == expected and report["correct_cycles"] == correct, report
+              print(f"{agent}: reward={reward}, matching cycles={correct}/9216")
+          PY

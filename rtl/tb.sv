@@ -14,7 +14,10 @@ module tb;
 
   integer fd, n;
   string source;
-  logic new_case, offer;
+  // Stage file reads separately. Verilator 5.020 can miss a combinational
+  // update when $fscanf writes directly to an input of the DUT.
+  logic new_case, offer, next_clear, next_fault, next_ready;
+  logic [31:0] next_addr, next_data;
   logic [31:0] payload;
   initial begin
     if (!$value$plusargs("file=%s", source)) $fatal(1, "missing +file");
@@ -23,11 +26,16 @@ module tb;
     clk = 0; rst_n = 0; valid = 0;
     while (!$feof(fd)) begin
       n = $fscanf(fd, "%b %b %h %b %h %b %b\n",
-                  new_case, clear, addr, offer, data, fault, ready);
+                  new_case, next_clear, next_addr, offer, next_data, next_fault, next_ready);
       if (n == 7) begin
         if (new_case) begin
           rst_n = 0; valid = 0; #1; clk = 1; #1; clk = 0; #1; rst_n = 1;
         end
+        clear = next_clear;
+        addr = next_addr;
+        data = next_data;
+        fault = next_fault;
+        ready = next_ready;
         // A full FIFO cannot accept a new word even when popping, except on clear.
         valid = offer && (!busy[1] || clear);
         #1;

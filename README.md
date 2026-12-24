@@ -1,5 +1,7 @@
 # RTL2Sim-Bench
 
+[![RTL differential tests](https://github.com/Godel-Infinity-Machine/rtl2sim-bench/actions/workflows/ci.yml/badge.svg)](https://github.com/Godel-Infinity-Machine/rtl2sim-bench/actions/workflows/ci.yml)
+
 **Can a coding agent repair a simulator that gets the instruction count right but the fault location wrong?**
 
 One runnable calibration task for the [lowRISC Ibex](https://github.com/lowRISC/ibex) RISC-V fetch FIFO. A solver edits a Python cycle model using SystemVerilog and public traces. An independent verifier checks six signals on every held-out cycle.
@@ -55,7 +57,7 @@ harbor run -p tasks/ibex-fetch-fifo -a oracle
 harbor run -p tasks/ibex-fetch-fifo -a nop
 ```
 
-Expected rewards are 1 and 0. The v0.1 release was validated against Harbor's task loader and the shell handoff locally. Full Docker trials remain unverified. Run untrusted agents only in isolated environments. The local probe executes Python code and is intended for trusted submissions.
+Expected rewards are 1 and 0. The [CI workflow](.github/workflows/ci.yml) checks both Harbor trials, including the separate verifier handoff and exact cycle counts. Run untrusted agents only in isolated environments. The local probe executes Python code and is intended for trusted submissions.
 
 ## Scope and attribution
 

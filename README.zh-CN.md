@@ -34,4 +34,4 @@ python -m unittest discover -s tests -v
 
 参考 [BOOMerang](https://arxiv.org/abs/2611.25438) 和 [CHIA](https://docs.chialoops.ai/en/latest/case-studies/gem5-alignment.html) 的缓存参考结果与独立校验方法，重新实现模块级任务。两套仿真器生成的标签一致。初始缺陷来自人为注入。指标仅反映这组受控实现，尚未测量大模型盲测通过率。
 
-当前已验证本地实验、Harbor 任务解析及评分脚本。完整 Harbor 容器试跑需要 Docker 环境。对外部不可信代码，应使用隔离环境。仓库公开了标准评测集，正式盲测应在独立环境生成新种子并保留参考输出。
+[持续集成](https://github.com/Godel-Infinity-Machine/rtl2sim-bench/actions/workflows/ci.yml) 在 Docker 上运行 Harbor 的 Oracle 与 Nop 两种对照，分别核对预期奖励 1 和 0，以及逐周期匹配数量。对外部不可信代码，应使用隔离环境。仓库公开了标准评测集，正式盲测应在独立环境生成新种子并保留参考输出。
